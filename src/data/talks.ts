@@ -2,8 +2,7 @@ import type { TalkEntry } from "./types";
 
 // /talks page data.
 //
-// 4 talks total — 1 upcoming, 3 past. Ordered upcoming-first, then most-
-// recent past.
+// 4 talks total — all past. Ordered most-recent past first.
 //
 // Sources:
 //   - Meetup pages (titles, exact dates, venues)
@@ -15,7 +14,7 @@ import type { TalkEntry } from "./types";
 // what's known. Past talks have detail pages (per /talks/[slug] route).
 
 export const TALKS: TalkEntry[] = [
-  // ─── UPCOMING ────────────────────────────────────────────────────────
+  // ─── PAST ────────────────────────────────────────────────────────────
   {
     slug: "react-nexus-2026",
     color: "var(--color-func)",
@@ -24,11 +23,16 @@ export const TALKS: TalkEntry[] = [
       "Structured Data and Schema Markup for Frontend Developers: SSR, CSR, and the AI Search Era",
     date: new Date("2026-07-02"),
     location: "Bengaluru, IN",
+    photo: "/images/talks/react-nexus-2026.jpg",
     description:
-      "Your beautiful React app might be invisible to Google, and to Perplexity, ChatGPT Search, and every AI search engine that's eating the web's traffic. The reason is a collision between two things frontend developers rarely think about together: structured data and rendering strategy.\n\nThis talk is a practical deep-dive into schema markup for frontend developers. We'll cover what structured data is, why it matters more than ever in the AI search era, and why it silently fails in client-rendered apps. You'll see exactly what crawlers see for SPAs versus SSR versus SSG versus React Server Components, and walk away with concrete patterns that work in production.",
+      "Structured data decides whether your React app shows up in search as a plain blue link or a rich result with stars, price, and stock — and whether it earns a place in Google's Knowledge Graph at all. Starting from two identical product pages that render completely differently in Google Search, we unpacked what schema markup actually is (JSON-LD, Schema.org, the handful of types that matter), and separated its verified wins from the AI-search hype: per Google's own docs, schema is not a ranking factor and not required for AI Overviews.\n\nThe second half tackled the question frontend developers actually get wrong — can crawlers even see your schema? We mapped what Googlebot, Bingbot, GPTBot, and PerplexityBot each render, then ranked the delivery options: server-rendered JSON-LD in the Next.js App Router as the safest default, and a Google-documented client-side fallback for CSR apps. We closed with four production pitfalls (misusing next/script, unescaped output, SSG freezing dynamic schema, and reading per-request state) and a concrete validation workflow to run before you ship.",
+    slidesUrl: "https://schema-markup-nexus.web.app/",
+    recordingUrl: "https://www.youtube.com/watch?v=rrcvdcc0-KY",
+    links: [
+      { label: "React Nexus ↗", href: "https://reactnexus.com/" },
+    ],
   },
 
-  // ─── PAST ────────────────────────────────────────────────────────────
   {
     slug: "reactplay-april-2026",
     color: "var(--color-type)",

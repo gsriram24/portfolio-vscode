@@ -1,8 +1,18 @@
 import { TALKS } from "@/data/talks";
-import type { TalkEntry } from "@/data/types";
+import type { TalkEntry, TalkLink } from "@/data/types";
 
 export function isUpcoming(t: TalkEntry): boolean {
   return t.date >= new Date();
+}
+
+// The external event link for a talk (meetup page, conference site, …).
+// Slides and recordings live in their own fields, so links[0] is the event.
+export function getEventLink(t: TalkEntry): TalkLink | undefined {
+  return t.links?.[0];
+}
+
+export function isMeetupLink(link: TalkLink): boolean {
+  return link.label.toLowerCase().includes("meetup");
 }
 
 export function formatTalkDate(t: TalkEntry): string {

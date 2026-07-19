@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ExternalLink, Play } from "lucide-react";
 import { TALKS } from "@/data/talks";
 import type { TalkEntry } from "@/data/types";
-import { isUpcoming, formatTalkDate, pathForTalk } from "@/lib/talks";
+import { isUpcoming, formatTalkDate, pathForTalk, getEventLink, isMeetupLink } from "@/lib/talks";
 
 export function TalksGrid() {
   const upcomingCount = TALKS.filter(isUpcoming).length;
@@ -35,7 +35,8 @@ function TalkCard({ talk: t }: { talk: TalkEntry }) {
   const upcoming = isUpcoming(t);
   const date = formatTalkDate(t);
 
-  const meetup = t.links?.find((l) => l.label.toLowerCase().includes("meetup"));
+  const eventLink = getEventLink(t);
+  const eventLabel = eventLink && isMeetupLink(eventLink) ? "meetup" : "event";
 
   return (
     <div
@@ -78,14 +79,14 @@ function TalkCard({ talk: t }: { talk: TalkEntry }) {
 
         {/* Links */}
         <div className="relative z-10 flex gap-3 flex-wrap">
-          {meetup && (
+          {eventLink && (
             <a
-              href={meetup.href}
+              href={eventLink.href}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-code text-meta text-accent no-underline hover:opacity-80 transition-opacity duration-(--duration-fast) leading-none py-2"
             >
-              <ExternalLink size={10} strokeWidth={2} aria-hidden /> meetup
+              <ExternalLink size={10} strokeWidth={2} aria-hidden /> {eventLabel}
             </a>
           )}
           {t.slidesUrl && (
@@ -108,7 +109,7 @@ function TalkCard({ talk: t }: { talk: TalkEntry }) {
               <Play size={10} strokeWidth={2} fill="currentColor" aria-hidden /> recording
             </a>
           )}
-          {!meetup && !t.slidesUrl && !t.recordingUrl && (
+          {!eventLink && !t.slidesUrl && !t.recordingUrl && (
             <span className="font-code text-meta text-muted">
               {upcoming ? "// links TBA" : "// no recording"}
             </span>

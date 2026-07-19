@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ExternalLink, Play } from "lucide-react";
 import type { TalkEntry } from "@/data/types";
-import { formatTalkDate, getYouTubeEmbedUrl } from "@/lib/talks";
+import { formatTalkDate, getYouTubeEmbedUrl, getEventLink, isMeetupLink } from "@/lib/talks";
 import { Breadcrumb } from "./Breadcrumb";
 
 function getSlidesEmbedUrl(url: string): string {
@@ -12,7 +12,8 @@ function getSlidesEmbedUrl(url: string): string {
 
 export function TalkEntryPreview({ talk: t }: { talk: TalkEntry }) {
   const date = formatTalkDate(t);
-  const meetup = t.links?.find((l) => l.label.toLowerCase().includes("meetup"));
+  const eventLink = getEventLink(t);
+  const eventLabel = eventLink && isMeetupLink(eventLink) ? "meetup event" : "event";
 
   const slidesEmbedUrl = t.slidesUrl ? getSlidesEmbedUrl(t.slidesUrl) : null;
   const recordingEmbedUrl = t.recordingUrl ? getYouTubeEmbedUrl(t.recordingUrl) : null;
@@ -45,16 +46,16 @@ export function TalkEntryPreview({ talk: t }: { talk: TalkEntry }) {
           </div>
 
           {/* Links row */}
-          {(meetup || t.slidesUrl || t.recordingUrl) && (
+          {(eventLink || t.slidesUrl || t.recordingUrl) && (
             <div className="flex gap-3 flex-wrap">
-              {meetup && (
+              {eventLink && (
                 <a
-                  href={meetup.href}
+                  href={eventLink.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-code text-code text-accent no-underline hover:opacity-80 transition-opacity duration-(--duration-fast)"
                 >
-                  <ExternalLink size={10} strokeWidth={2} aria-hidden /> meetup event
+                  <ExternalLink size={10} strokeWidth={2} aria-hidden /> {eventLabel}
                 </a>
               )}
               {t.slidesUrl && (
@@ -89,6 +90,7 @@ export function TalkEntryPreview({ talk: t }: { talk: TalkEntry }) {
               alt={`${t.event} — ${t.title}`}
               fill
               priority
+              quality={90}
               sizes="(max-width: 768px) 100vw, 760px"
               className="object-cover"
             />

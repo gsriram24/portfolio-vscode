@@ -1,6 +1,6 @@
 import { CodeBlock, A, C, K, P, S, T, V, type CodeBlockLine } from "@/components/code";
 import { TALKS } from "@/data/talks";
-import { isUpcoming, formatTalkDate } from "@/lib/talks";
+import { isUpcoming, formatTalkDate, getEventLink, isMeetupLink } from "@/lib/talks";
 import { timeAgo } from "@/lib/blame";
 
 export function TalksIndexSource() {
@@ -40,7 +40,8 @@ export function TalksIndexSource() {
   TALKS.forEach((t, i) => {
     const isLast = i === TALKS.length - 1;
     const upcoming = isUpcoming(t);
-    const meetup = t.links?.find((l) => l.label.toLowerCase().includes("meetup"));
+    const eventLink = getEventLink(t);
+    const eventKey = eventLink && isMeetupLink(eventLink) ? "meetup" : "link";
 
     lines.push({ indent: 1, blame: upcoming ? undefined : timeAgo(t.date), content: <P>{"{"}</P> });
     lines.push({
@@ -99,14 +100,14 @@ export function TalksIndexSource() {
         </>
       ),
     });
-    if (meetup) {
+    if (eventLink) {
       lines.push({
         indent: 2,
         content: (
           <>
-            <A>meetup</A>
+            <A>{eventKey}</A>
             <P>: </P>
-            <S>&quot;{meetup.href}&quot;</S>
+            <S>&quot;{eventLink.href}&quot;</S>
             <P>,</P>
           </>
         ),

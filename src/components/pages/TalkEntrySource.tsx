@@ -1,10 +1,11 @@
 import { CodeBlock, A, C, K, P, S, T, V, type CodeBlockLine } from "@/components/code";
 import type { TalkEntry } from "@/data/types";
-import { isUpcoming, formatTalkDate } from "@/lib/talks";
+import { isUpcoming, formatTalkDate, getEventLink, isMeetupLink } from "@/lib/talks";
 
 export function TalkEntrySource({ talk: t }: { talk: TalkEntry }) {
   const upcoming = isUpcoming(t);
-  const meetup = t.links?.find((l) => l.label.toLowerCase().includes("meetup"));
+  const eventLink = getEventLink(t);
+  const eventKey = eventLink && isMeetupLink(eventLink) ? "meetup" : "link";
   const lines: CodeBlockLine[] = [];
 
   lines.push({
@@ -53,8 +54,9 @@ export function TalkEntrySource({ talk: t }: { talk: TalkEntry }) {
   if (t.photo) {
     lines.push({ indent: 1, content: <><A>photo</A><P>:     </P><S>&quot;{t.photo}&quot;</S><P>,</P></> });
   }
-  if (meetup) {
-    lines.push({ indent: 1, content: <><A>meetup</A><P>:    </P><S>&quot;{meetup.href}&quot;</S><P>,</P></> });
+  if (eventLink) {
+    const pad = " ".repeat(Math.max(1, 10 - eventKey.length));
+    lines.push({ indent: 1, content: <><A>{eventKey}</A><P>:{pad}</P><S>&quot;{eventLink.href}&quot;</S><P>,</P></> });
   }
 
   if (t.slidesUrl) {
