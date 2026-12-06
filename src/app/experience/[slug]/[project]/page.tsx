@@ -9,6 +9,10 @@ import { ViewSwitcher } from "@/components/pages/ViewSwitcher";
 import { pageMetadata, SITE_URL } from "@/lib/metadata";
 import { jsonLd, breadcrumbs } from "@/lib/schema";
 
+function projectKeywords(project: (typeof PROJECTS)[number]) {
+  return [project.title, ...new Set([...(project.tags ?? []), ...(project.stack ?? [])])];
+}
+
 export function generateStaticParams() {
   return PROJECTS.filter(
     (p) => p.type === "work-product" && p.hasDetailPage !== false,
@@ -29,6 +33,7 @@ export async function generateMetadata({
   return pageMetadata({
     title: project.title,
     description: project.summary,
+    keywords: projectKeywords(project),
     path: `/experience/${slug}/${projectSlug}`,
     ogParams: {
       title: project.title,
@@ -60,7 +65,7 @@ export default async function WorkProductPage({
       name: `${project.title} · G Sriram`,
       description: project.summary,
       about: { "@id": `${SITE_URL}/#person` },
-      ...(project.stack?.length ? { keywords: project.stack.join(", ") } : {}),
+      keywords: projectKeywords(project),
     }
   );
 

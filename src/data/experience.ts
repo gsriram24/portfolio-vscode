@@ -20,14 +20,14 @@ export const EXPERIENCE: Company[] = [
     companyName: "HighLevel",
     duration: "Dec 2023 – present",
     description:
-      "At HighLevel (all-in-one marketing CRM), I have contributed across the full breadth of the Funnels & Websites platform — from building the Ecommerce suite end-to-end, to architecting Schema Markup, to leading frontend on the Page Builder AI Copilot. Work spans product architecture, full-stack feature development, testing infrastructure, release management, and mentorship.",
+      "At HighLevel, I build across Funnels & Websites. I architected Schema Markup, built the redesigned Order Form across the editor and checkout stack, and led frontend work on the Page Builder AI Copilot.",
     roles: [
       {
-        title: "Software Development Engineer III",
+        title: "Sr. Software Development Engineer",
         duration: "Jun 2025 – present",
         promoted: true,
         description:
-          "Broader ownership across the Funnels & Websites platform. Architected Schema Markup end-to-end, primary frontend contributor on the Page Builder AI Copilot (Ask AI). Established the unit-testing framework, designed a TDD-first registry-driven E2E suite covering 19 schema families and 167 types. Owned Jenkins release deployments across beta and production. Mentored new joiners, delivered cross-stack knowledge transfers, and participated in the interview loop. Leveraged Cursor + Claude as force multipliers across cross-repo scope.",
+          "Architected Schema Markup and its bulk management workflow, owned New Order Forms from concept through rollout to live sites, and led frontend work on Ask AI. Served as acting lead when needed, handled production system and security incidents, and coordinated multi-repository releases across beta and production. Established Schema Markup E2E coverage across 19 families and 167 types, added Nuxt component testing with Jenkins coverage, mentored new joiners, and participated in the interview loop.",
       },
       {
         title: "Software Development Engineer II",
@@ -52,7 +52,7 @@ export const EXPERIENCE: Company[] = [
       "Cursor",
       "Claude",
     ],
-    projectSlugs: ["schema-markup", "ask-ai", "funnels-core", "ecommerce"],
+    projectSlugs: ["schema-markup", "order-form", "ask-ai", "funnels-core", "ecommerce"],
   },
 
   // ─── BETSOL ──────────────────────────────────────────────────────────

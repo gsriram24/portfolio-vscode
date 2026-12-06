@@ -1,5 +1,5 @@
 // src/lib/schema.ts
-import { SITE_URL } from "./metadata";
+import { DEFAULT_DESCRIPTION, SITE_URL } from "./metadata";
 
 export const personSchema = {
   "@type": "Person",
@@ -7,9 +7,8 @@ export const personSchema = {
   name: "G Sriram",
   alternateName: "gsriram24",
   url: SITE_URL,
-  jobTitle: "Software Development Engineer III",
-  description:
-    "SDE-III at HighLevel. Building large-scale SaaS products, AI-powered features, and SEO tooling on the Funnels & Websites platform.",
+  jobTitle: "Senior Software Development Engineer",
+  description: DEFAULT_DESCRIPTION,
   image: `${SITE_URL}/sriram-og.jpg`,
   homeLocation: {
     "@type": "Place",
@@ -43,6 +42,7 @@ export const personSchema = {
   knowsAbout: [
     "Vue.js", "Nuxt.js", "React", "Next.js", "Node.js", "NestJS",
     "TypeScript", "SaaS", "Schema Markup", "AI-assisted development",
+    "JSON-LD", "HighLevel Funnels & Websites", "New Order Forms", "Checkout customization",
     "LangChain", "OpenAI", "Playwright", "Vitest", "Tailwind CSS",
   ],
   sameAs: [

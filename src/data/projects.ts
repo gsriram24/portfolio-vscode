@@ -31,21 +31,25 @@ export const PROJECTS: ProjectEntry[] = [
     tags: ["Frontend", "SEO", "AI"],
     featured: true,
     summary:
-      "Native SEO product enabling JSON-LD structured data publishing inside Funnels & Websites. AI flow drives ~50% of all schemas at 95%+ success.",
-    meta: "34,900+ schemas · AI-driven",
+      "Native SEO product for creating, validating, and publishing JSON-LD in Funnels & Websites, with AI-assisted generation and a bulk management dashboard.",
+    meta: "1.56M schemas · 1.17M pages",
     description:
       "Architected and built HighLevel's Schema Markup product end-to-end — a native SEO tool that enables users to create, validate, and publish structured data (JSON-LD) directly within the Funnels & Websites builder, with an AI flow that auto-populates fields from page content.",
     highlights: [
       "Built the full foundational architecture: form + JSON dual view, field-renderer pattern, JSON-LD transformer, and nested field handling — supporting 140+ schema types across 19 parent categories (LocalBusiness, Product, Article, FAQPage, HowTo, VideoObject, and more).",
       "Authored the HLD and LLD for both the main Schema Markup feature and the Schema Markup Bulk Management system.",
+      "Built bulk management across the SEO & AEO dashboard and backend, with coverage reporting, filtering, bulk AI generation, and save-and-publish. Designed status reporting around the schema attached to the live page.",
+      "Improved auto-generation worker reliability with bounded job lifetimes and publish failure handling. Hardened tenant isolation and supported Australian data residency.",
+      "Extended test coverage for bulk management, live JSON-LD publishing, and inline JSON error markers.",
+      "By November 9, 2026, the product reached 1.56M schemas across 1.17M pages and 184.7K client accounts, with a 99.4% generation success rate. A November matched-page analysis estimated a 5.9% lift in combined organic and LLM traffic.",
       "Owned two features through the full PRD → Dev → QA cycle as part of the Full Stack Builder initiative: JSON View enhancements and Nested Fields error handling.",
       "AI flow reads page content, identifies the best schema types, and auto-populates fields — reducing schema creation time from 20–30 minutes to under 2 minutes per page.",
       "Published @gsriram24/structured-data-validator as an open source npm package — extended Adobe's structured-data-validator with fieldNames in errors, 6 new schema type validators, and subtype inheritance for 100+ Schema.org types; contributed features upstream via PRs to the Adobe repository.",
     ],
     impact: [
-      { value: "34,900+", label: "schemas created" },
-      { value: "5,590+", label: "active customers" },
-      { value: "95%+", label: "AI success rate" },
+      { value: "1.56M", label: "schemas created by Nov 9, 2026" },
+      { value: "1.17M", label: "pages with schema" },
+      { value: "184.7K", label: "client accounts with schema" },
     ],
     stack: ["Vue.js", "Nuxt.js", "NestJS", "Node.js", "TypeScript", "LangChain.js", "OpenAI"],
     links: [
@@ -57,6 +61,40 @@ export const PROJECTS: ProjectEntry[] = [
       {
         label: "npm: structured-data-validator",
         href: "https://www.npmjs.com/package/@gsriram24/structured-data-validator",
+      },
+    ],
+  },
+
+  {
+    slug: "order-form",
+    title: "New Order Forms",
+    type: "work-product",
+    company: "highlevel",
+    duration: "2026",
+    tags: ["Fullstack", "Checkout", "Payments"],
+    featured: true,
+    summary:
+      "Fully customizable checkout for HighLevel Funnels & Websites, with three switchable layouts and a live preview for fields, content, and styling.",
+    meta: "$2.30M processed during Labs rollout",
+    description:
+      "I owned the redesign from ideation, prototyping, and design through full-stack implementation and rollout to live sites. We replaced separate One-Step and Two-Step elements with one customizable checkout that also supports a side-by-side Split layout. Users can switch layouts without rebuilding their forms.",
+    highlights: [
+      "Designed the element model and theme engine, and built a live-preview workspace for customizing fields, checkout copy, validation messages, products, and order bumps. The editor offers six theme presets and more than 80 styling controls.",
+      "Built opt-in, undoable migration for eligible legacy forms. The migration maps the settings that actually governed each live checkout into the new element, and existing forms can continue running as-is.",
+      "Implemented the published checkout renderer, field validation, payment flows, and order creation, including Stripe and iDEAL redirect payments.",
+      "Extended backend support for CRM custom fields, including file uploads and signature capture, as well as payment data, cloning, and snapshots.",
+    ],
+    impact: [
+      { value: "$2.30M", label: "processed in Labs · Oct 5–Nov 3, 2026" },
+      { value: "12,002", label: "successful payments in Labs · Oct 5–Nov 3, 2026" },
+      { value: "1,323", label: "pages that took payments in Labs · Oct 5–Nov 3, 2026" },
+    ],
+    stack: ["Vue.js", "Nuxt.js", "NestJS", "TypeScript"],
+    links: [
+      {
+        label: "View product docs",
+        href: "https://help.gohighlevel.com/support/solutions/articles/155000009109-how-to-set-up-and-customize-the-new-order-form-in-highlevel",
+        primary: true,
       },
     ],
   },
@@ -111,6 +149,9 @@ export const PROJECTS: ProjectEntry[] = [
       "Led the integration of modern design system components across the builder for visual consistency.",
       "Introduced advanced elements like Multi-Popup, Flexbox container, and Block Editor to enhance design flexibility.",
       "Implemented automated SEO enhancements integrated with the new SEO product to improve visibility for published sites.",
+      "Added Layers panel search, with results grouped by page and popup and support for finding elements by ID.",
+      "Added link-target and link-text fixes for Visibility AI.",
+      "Launched a Statsig experiment for AI Studio entry points in Sites, testing a banner and a Build with AI redirect.",
       "Regularly resolved support tickets and platform bugs to maintain builder stability at scale.",
     ],
     impact: [
@@ -305,8 +346,9 @@ export const PROJECTS: ProjectEntry[] = [
       "Read-only monitoring mode for temperature verification on untested hardware.",
     ],
     impact: [
-      { value: "58", label: "clones · last 2 weeks" },
-      { value: "7", label: "GitHub stars" },
+      { value: "97", label: "GitHub clones · Nov 22–Dec 5, 2026" },
+      { value: "25", label: "GitHub stars · Dec 6, 2026" },
+      { value: "144", label: "GitHub release asset downloads · Dec 6, 2026" },
       { value: "130+", label: "MSI models" },
     ],
     stack: ["Python 3.8+", "GTK3", "PyGObject", "Cairo"],
@@ -315,6 +357,20 @@ export const PROJECTS: ProjectEntry[] = [
       "/images/projects/frost-center/fan-control.png",
       "/images/projects/frost-center/battery.png",
       "/images/projects/frost-center/settings.png",
+    ],
+    testimonials: [
+      {
+        quote: "I was seeing CPU temps bouncing off critical at 85°C, on the stock fan curves. FrostCenter let me fix this. Fantastic!",
+        author: "dye025",
+        role: "MSI Raider A18 HX on Debian",
+        sourceUrl: "https://github.com/gsriram24/FrostCenter/issues/11",
+      },
+      {
+        quote: "Thank you so much, it's awesome to be able to use these features in Linux! :)",
+        author: "DuskVHyde77",
+        role: "MSI GE72 Apache Pro on Ubuntu",
+        sourceUrl: "https://github.com/gsriram24/FrostCenter/issues/7#issuecomment-6378940050",
+      },
     ],
     links: [
       {
@@ -375,12 +431,14 @@ export const PROJECTS: ProjectEntry[] = [
       { value: "1,000+", label: "users onboarded" },
       { value: "100+", label: "events organised" },
     ],
-    testimonial: {
-      quote:
-        "Working with G. Sriram on this site was a pleasure. We gave him a challenging task, with plenty of live functionality requirements, and the implementation of functions that he was unfamiliar with but learned. The work was done in a timely manner and was professional the whole time.",
-      author: "James Warren",
-      role: "Owner, PPR Esports",
-    },
+    testimonials: [
+      {
+        quote:
+          "Working with G. Sriram on this site was a pleasure. We gave him a challenging task, with plenty of live functionality requirements, and the implementation of functions that he was unfamiliar with but learned. The work was done in a timely manner and was professional the whole time.",
+        author: "James Warren",
+        role: "Owner, PPR Esports",
+      },
+    ],
     stack: ["React", "Redux", "Tailwind CSS", "Node.js", "MongoDB"],
     links: [
       {
@@ -408,12 +466,14 @@ export const PROJECTS: ProjectEntry[] = [
       "/images/projects/karan-kowshik/karan4.png",
     ],
     impact: [{ value: "95+", label: "Lighthouse score" }],
-    testimonial: {
-      quote:
-        "It was amazing working with Sriram on my portfolio. Being a UI/UX designer I had specific requirements in terms of pixel perfection and smooth complex animations. Sriram took on these challenges brilliantly, delivering exactly what I was looking for.",
-      author: "Karan Kowshik",
-      role: "UI/UX & Web Designer",
-    },
+    testimonials: [
+      {
+        quote:
+          "It was amazing working with Sriram on my portfolio. Being a UI/UX designer I had specific requirements in terms of pixel perfection and smooth complex animations. Sriram took on these challenges brilliantly, delivering exactly what I was looking for.",
+        author: "Karan Kowshik",
+        role: "UI/UX & Web Designer",
+      },
+    ],
     stack: ["Gatsby", "Tailwind CSS", "Framer Motion"],
     links: [
       {

@@ -131,16 +131,24 @@ export function ProjectEntryPreview({ project }: { project: ProjectEntry }) {
         </section>
       )}
 
-      {/* Testimonial */}
-      {!!project.testimonial && (
+      {!!project.testimonials?.length && (
         <section>
-          <div className="bg-side border-l-[3px] border-comment rounded-r-sm px-4 md:px-5 py-3.5 md:py-4">
-            <p className="font-ui text-body leading-[1.65] text-fg italic m-0 mb-2.5">
-              &ldquo;{project.testimonial.quote}&rdquo;
-            </p>
-            <div className="font-code text-meta text-dim">
-              — {project.testimonial.author} · {project.testimonial.role}
-            </div>
+          {project.type === "oss" && <SectionLabel>Community feedback</SectionLabel>}
+          <div className="flex flex-col gap-3">
+            {project.testimonials.map(({ quote, author, role, sourceUrl }) => (
+              <figure key={author} className="m-0 bg-side border-l-[3px] border-comment rounded-r-sm px-4 md:px-5 py-3.5 md:py-4">
+                <blockquote className="font-ui text-body leading-[1.65] text-fg italic m-0 mb-2.5" cite={sourceUrl}>
+                  &ldquo;{quote}&rdquo;
+                </blockquote>
+                <figcaption className="font-code text-meta text-dim">
+                  — {sourceUrl ? (
+                    <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-accent underline">
+                      {author}
+                    </a>
+                  ) : author} · {role}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
       )}

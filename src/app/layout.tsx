@@ -17,9 +17,10 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   keywords: [
     "G Sriram", "gsriram24", "fullstack engineer", "software engineer",
-    "SDE-III", "GoHighLevel", "HighLevel", "Vue.js", "React", "NestJS",
+    "senior software development engineer", "GoHighLevel", "HighLevel", "Vue.js", "React", "NestJS",
     "Node.js", "Nuxt.js", "TypeScript", "SaaS", "AI features",
-    "schema markup", "page builder", "ecommerce",
+    "schema markup", "JSON-LD", "page builder", "ecommerce",
+    "HighLevel Funnels & Websites", "HighLevel New Order Forms", "customizable checkout",
   ],
   authors: [{ name: "G Sriram", url: SITE_URL }],
   creator: "G Sriram",

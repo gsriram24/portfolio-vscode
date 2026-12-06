@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "G Sriram — Software Engineer",
     short_name: "G Sriram",
-    description: "Portfolio of G Sriram, SDE-III at HighLevel. Building large-scale SaaS products and AI-powered features.",
+    description: "Portfolio of G Sriram, Sr. SDE at HighLevel. Building large-scale SaaS products and AI-powered features.",
     start_url: "/",
     display: "standalone",
     background_color: "#1e1e1e",

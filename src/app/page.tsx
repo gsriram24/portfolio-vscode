@@ -7,7 +7,7 @@ import { pageMetadata, SITE_URL } from "@/lib/metadata";
 import { jsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  ogParams: { title: "G Sriram", sub: "SDE-III · HighLevel · Bengaluru" },
+  ogParams: { title: "G Sriram", sub: "Sr. SDE · HighLevel · Bengaluru" },
 });
 
 export default function HomePage() {

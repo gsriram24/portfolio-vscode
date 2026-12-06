@@ -107,12 +107,19 @@ export function ProjectEntrySource({ project: p }: { project: ProjectEntry }) {
     lines.push({ content: " " });
   }
 
-  if (p.testimonial) {
-    lines.push({ indent: 1, content: <><A>testimonial</A><P>: {"{"}</P></> });
-    lines.push({ indent: 2, wrap: true, content: <><A>quote</A><P>:  </P><S>&quot;{p.testimonial.quote}&quot;</S><P>,</P></> });
-    lines.push({ indent: 2, content: <><A>author</A><P>: </P><S>&quot;{p.testimonial.author}&quot;</S><P>,</P></> });
-    lines.push({ indent: 2, content: <><A>role</A><P>:   </P><S>&quot;{p.testimonial.role}&quot;</S><P>,</P></> });
-    lines.push({ indent: 1, content: <P>{"  },"}</P> });
+  if (p.testimonials?.length) {
+    lines.push({ indent: 1, content: <><A>testimonials</A><P>: [</P></> });
+    p.testimonials.forEach(({ quote, author, role, sourceUrl }) => {
+      lines.push({ indent: 2, content: <P>{"{"}</P> });
+      lines.push({ indent: 3, wrap: true, content: <><A>quote</A><P>: </P><S>&quot;{quote}&quot;</S><P>,</P></> });
+      lines.push({ indent: 3, content: <><A>author</A><P>: </P><S>&quot;{author}&quot;</S><P>,</P></> });
+      lines.push({ indent: 3, content: <><A>role</A><P>: </P><S>&quot;{role}&quot;</S><P>,</P></> });
+      if (sourceUrl) {
+        lines.push({ indent: 3, wrap: true, content: <><A>sourceUrl</A><P>: </P><S>&quot;{sourceUrl}&quot;</S><P>,</P></> });
+      }
+      lines.push({ indent: 2, content: <P>{"},"}</P> });
+    });
+    lines.push({ indent: 1, content: <P>{"],"}</P> });
     lines.push({ content: " " });
   }
 

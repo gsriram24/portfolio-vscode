@@ -5,7 +5,7 @@ export const SITE_URL = "https://www.gsriram.dev";
 export const SITE_NAME = "G Sriram";
 export const DEFAULT_TITLE = "G Sriram — Software Engineer";
 export const DEFAULT_DESCRIPTION =
-  "Portfolio of G Sriram — SDE-III at HighLevel. Building large-scale SaaS products, AI-powered features, and SEO tooling.";
+  "Portfolio of G Sriram, Sr. SDE at HighLevel. Explore Schema Markup, New Order Forms, and AI tools for the Funnels & Websites builder.";
 
 export function ogUrl(params?: Record<string, string>): string {
   const url = new URL(`${SITE_URL}/og`);
@@ -20,11 +20,13 @@ export function pageMetadata({
   description,
   path,
   ogParams,
+  keywords,
 }: {
   title?: string;
   description?: string;
   path?: string;
   ogParams?: Record<string, string>;
+  keywords?: string[];
 }): Metadata {
   const metaTitle = title ? `${title} · G Sriram` : DEFAULT_TITLE;
   const metaDesc = description ?? DEFAULT_DESCRIPTION;
@@ -34,6 +36,7 @@ export function pageMetadata({
   return {
     title: { absolute: metaTitle },
     description: metaDesc,
+    ...(keywords?.length ? { keywords } : {}),
     metadataBase: new URL(SITE_URL),
     alternates: { canonical: metaUrl },
     openGraph: {

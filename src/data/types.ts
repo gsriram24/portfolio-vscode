@@ -24,6 +24,7 @@ export interface Testimonial {
   quote: string;
   author: string;
   role: string;
+  sourceUrl?: string;
 }
 
 export interface ProjectEntry {
@@ -41,7 +42,7 @@ export interface ProjectEntry {
   highlights?: string[];
   impact?: ProjectMetric[];
   images?: string[];
-  testimonial?: Testimonial;
+  testimonials?: Testimonial[];
   stack?: string[];
   links?: ProjectLink[];
 }

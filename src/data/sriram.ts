@@ -11,7 +11,7 @@
 export const SRIRAM = {
   author: "G. Sriram",
   since: 2021,
-  role: "SDE-III",
+  role: "Sr. SDE",
   open: "senior IC opportunities",
   company: "HighLevel",
   companySince: "Dec '23",
@@ -19,8 +19,8 @@ export const SRIRAM = {
   location: "Bengaluru",
   stack: ["vue", "nuxt", "nest", "node", "claude"],
   skills: ["Vue", "Nuxt", "React", "Nest", "Node", "TypeScript", "Claude"],
-  bio: "Working on HighLevel's Funnels & Websites platform — 100K+ daily users, 500K+ weekly visitors. I tend to take features end-to-end: architected Schema Markup from scratch to 34K+ live schemas, led frontend on Page Builder AI through 157K+ AI-generated funnels, and stood up TDD-first E2E coverage for 19 schema families. I care about ownership and shipping things that actually move the needle.",
-  shipping: ["schema-markup", "page-builder-ai-copilot", "funnels-and-websites"],
+  bio: "I build across HighLevel's Funnels & Websites platform. I architected Schema Markup, which reached 1.56M schemas, and led the New Order Forms redesign from concept through implementation across the editor, published checkout, and backend. The redesigned checkout processed $2.30M during its Labs rollout.",
+  shipping: ["schema-markup", "order-form", "ask-ai"],
   links: {
     resume: "https://drive.google.com/file/d/12edOMqi3L_D1poXKup5NYzqL1_DgFxcM/view?usp=drive_link",
   },

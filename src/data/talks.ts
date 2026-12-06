@@ -2,7 +2,7 @@ import type { TalkEntry } from "./types";
 
 // /talks page data.
 //
-// 4 talks total — all past. Ordered most-recent past first.
+// Talks ordered most recent first.
 //
 // Sources:
 //   - Meetup pages (titles, exact dates, venues)
@@ -14,6 +14,36 @@ import type { TalkEntry } from "./types";
 // what's known. Past talks have detail pages (per /talks/[slug] route).
 
 export const TALKS: TalkEntry[] = [
+  {
+    slug: "react-bangalore-109",
+    color: "var(--color-keyword)",
+    event: "React Bangalore #109",
+    title: "Lie to the Network: The Untold Powers of event.respondWith",
+    date: new Date("2026-10-31"),
+    location: "Bengaluru, IN",
+    description:
+      "A practical look at what service workers can do with event.respondWith. The demos showed how to generate streaming exports in the browser without a server and simulate token-by-token AI responses for repeatable tests. The talk also covered the service worker lifecycle and how storage eviction affects real deployments.",
+    slidesUrl: "https://service-worker-talk.web.app/",
+    links: [
+      { label: "Meetup ↗", href: "https://www.meetup.com/reactjs-bangalore/events/316851281/" },
+    ],
+  },
+
+  {
+    slug: "react-bangalore-107",
+    color: "var(--color-type)",
+    event: "React Bangalore #107",
+    title: "Lessons from Building a Website Builder: Frontend Architecture Beyond Components",
+    date: new Date("2026-08-22"),
+    location: "Bengaluru, IN",
+    description:
+      "A system design walkthrough of a visual website builder, from how to model and store an editable page to how to turn that model into responsive HTML and CSS. The talk followed one page through the editor and published site to show how their rendering and caching needs differ.",
+    slidesUrl: "https://builder-talk-react-bangalore.web.app/",
+    links: [
+      { label: "Meetup ↗", href: "https://www.meetup.com/reactjs-bangalore/events/315814840/" },
+    ],
+  },
+
   // ─── PAST ────────────────────────────────────────────────────────────
   {
     slug: "react-nexus-2026",
